@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <!-- Outer Rounded Picture Frame -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M5,4h22c1.7,0 3,1.3 3,3v18c0,1.7 -1.3,3 -3,3H5c-1.7,0 -3,-1.3 -3,-3V7C2,5.3 3.3,4 5,4z" />
+
+    <!-- Sky Background -->
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M4,6h24v14H4z" />
+
+    <!-- Radiant Golden Sun -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M23,11a3,3 0 1,0 0,-6a3,3 0 0,0 0,6z" />
+
+    <!-- Background Mountain (Lavender Indigo) -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M11,13l7,9H4z" />
+
+    <!-- Foreground Mountain (Teal Emerald) -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M19,10l9,12H13z" />
+
+    <!-- Snow Cap on Foreground Mountain -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M19,10l2.5,3.3l-2,-0.5l-2.5,1.2z" />
+
+    <!-- Bottom Photo Frame Edge -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M2,22h28v3c0,1.7 -1.3,3 -3,3H5c-1.7,0 -3,-1.3 -3,-3V22z" />
+
+</vector>

@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M14,2H6C4.9,2 4,2.9 4,4V20C4,21.1 4.9,22 6,22H18C19.1,22 20,21.1 20,20V8L14,2Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,2V8H20" />
+    <!-- Letter 'W' in white -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7.5,12.5L9,18H10.5L11.5,14.5L12.5,18H14L15.5,12.5H14L13.2,16L12.2,12.5H10.8L9.8,16L9,12.5H7.5Z" />
+</vector>

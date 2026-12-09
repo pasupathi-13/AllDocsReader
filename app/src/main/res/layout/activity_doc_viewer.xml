@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/docViewerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/white"
+            android:minHeight="56dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="@color/text_primary"
+            app:title="Document Viewer"
+            app:titleMarginStart="8dp"
+            app:titleTextAppearance="?attr/textAppearanceTitleMedium"
+            app:titleTextColor="@color/text_primary">
+
+            <!-- Top Action Buttons -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="8dp">
+
+                <!-- Document Format Badge Pill -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardDocBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="6dp"
+                    app:cardBackgroundColor="@color/app_primary_container"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/border_light"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:id="@+id/tvDocBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:text="DOCX"
+                        android:textColor="@color/app_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Toggle Excel Search (Only for Excel) -->
+                <ImageButton
+                    android:id="@+id/btnToggleExcelSearch"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Search Spreadsheet"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_search"
+                    android:visibility="gone"
+                    app:tint="@color/text_primary" />
+
+                <!-- Toggle Day / Night Reading Mode -->
+                <ImageButton
+                    android:id="@+id/btnToggleNightMode"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Night Mode"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_dark_mode"
+                    app:tint="@color/text_primary" />
+
+                <!-- Convert / Export to PDF (100% On-Device Offline) -->
+                <ImageButton
+                    android:id="@+id/btnConvertToPdf"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Convert to PDF"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_pdf"
+                    app:tint="@color/text_primary" />
+
+                <!-- Open in External Office App (Word/Excel/PowerPoint) -->
+                <ImageButton
+                    android:id="@+id/btnOpenExternal"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Open in Office App"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_open_in_new"
+                    app:tint="@color/text_primary" />
+
+                <!-- Share Document -->
+                <ImageButton
+                    android:id="@+id/btnShareDoc"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Share Document"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_share"
+                    app:tint="@color/text_primary" />
+
+            </LinearLayout>
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border_light" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:id="@+id/contentFrame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- 1. Word Document Reader View (Full Pinch-to-Zoom & Real Tables) -->
+        <WebView
+            android:id="@+id/webViewDocViewer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/white"
+            android:visibility="gone" />
+
+        <!-- 1b. Text / Code Document Reader View (High-Performance RecyclerView) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDocContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="100dp"
+            android:scrollbars="vertical"
+            android:visibility="gone" />
+
+        <!-- 2. Excel Spreadsheet Grid View (Sticky Headers, Excel Look & In-Sheet Search) -->
+        <LinearLayout
+            android:id="@+id/layoutExcelViewer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Excel In-Sheet Search Bar -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardExcelSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                app:cardBackgroundColor="#F8FAFC"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="#CBD5E1"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Search"
+                        android:src="@drawable/ic_search"
+                        app:tint="#107C41" />
+
+                    <EditText
+                        android:id="@+id/etExcelSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="Search in spreadsheet..."
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="#94A3B8"
+                        android:textSize="14sp" />
+
+                    <!-- Search Match Count (e.g. 1/8) -->
+                    <TextView
+                        android:id="@+id/tvExcelSearchCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:text=""
+                        android:textColor="#107C41"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <!-- Previous Match (▲) -->
+                    <ImageButton
+                        android:id="@+id/btnExcelPrev"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Previous Match"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_arrow_up"
+                        app:tint="#107C41" />
+
+                    <!-- Next Match (▼) -->
+                    <ImageButton
+                        android:id="@+id/btnExcelNext"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Next Match"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_arrow_down"
+                        app:tint="#107C41" />
+
+                    <!-- Clear / Close Search -->
+                    <ImageButton
+                        android:id="@+id/btnExcelClearSearch"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Clear Search"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_close"
+                        app:tint="#64748B" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Excel Formula Bar (Name Box [A1] | fx | Active Cell Value) -->
+            <LinearLayout
+                android:id="@+id/layoutExcelFormulaBar"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginBottom="6dp"
+                android:background="#F3F2F1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <!-- Name Box (Active Cell Coordinate, e.g. A1) -->
+                <TextView
+                    android:id="@+id/tvExcelCellCoordinate"
+                    android:layout_width="52dp"
+                    android:layout_height="28dp"
+                    android:background="@android:color/white"
+                    android:gravity="center"
+                    android:text="A1"
+                    android:textColor="#107C41"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- fx symbol -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:text="fx"
+                    android:textColor="#616161"
+                    android:textSize="14sp"
+                    android:textStyle="bold|italic" />
+
+                <!-- Active Cell Content Value -->
+                <TextView
+                    android:id="@+id/tvExcelCellValue"
+                    android:layout_width="0dp"
+                    android:layout_height="28dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:text=""
+                    android:textColor="#242424"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <!-- Excel Spreadsheet View with Hand Pinch Zoom & Floating Zoom Buttons -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <WebView
+                    android:id="@+id/webViewSpreadsheet"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/white" />
+
+                <!-- Floating Hand Zoom In & Out Controls -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardExcelZoomControls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@android:color/white"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="6dp"
+                    app:strokeColor="#CBD5E1"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="4dp">
+
+                        <ImageButton
+                            android:id="@+id/btnExcelZoomOut"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="Zoom Out"
+                            android:padding="6dp"
+                            android:src="@drawable/ic_zoom_out"
+                            app:tint="#107C41" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="20dp"
+                            android:background="#CBD5E1" />
+
+                        <ImageButton
+                            android:id="@+id/btnExcelZoomIn"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="Zoom In"
+                            android:padding="6dp"
+                            android:src="@drawable/ic_zoom_in"
+                            app:tint="#107C41" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </FrameLayout>
+
+            <!-- Bottom Sheet Tab Bar (Sheet1, Sheet2, etc. - Positioned Up) -->
+            <HorizontalScrollView
+                android:id="@+id/scrollSheetTabs"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#F1F5F9"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutSheetTabs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp" />
+
+            </HorizontalScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E2E8F0" />
+
+            <!-- Excel Bottom Action Navigation Bar (Home, Settings, Share) -->
+            <LinearLayout
+                android:id="@+id/layoutExcelBottomNav"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="@android:color/white"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Home Button -->
+                <LinearLayout
+                    android:id="@+id/btnExcelBottomHome"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_home"
+                        app:tint="#107C41" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Home"
+                        android:textColor="#107C41"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- Settings Button -->
+                <LinearLayout
+                    android:id="@+id/btnExcelBottomSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_settings"
+                        app:tint="#64748B" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Settings"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <!-- Share Button -->
+                <LinearLayout
+                    android:id="@+id/btnExcelBottomShare"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_share"
+                        app:tint="#64748B" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Share"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 3. Authentic PowerPoint Presentation Stage (16:9 Slide Canvas, Controls & Thumbnails) -->
+        <LinearLayout
+            android:id="@+id/layoutPresentationViewer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#1E1E24"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Presentation Control Bar (Slide Counter, Prev/Next) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#27272A"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    android:id="@+id/tvPptSlideCounter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/badge_background"
+                    android:backgroundTint="#D24726"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="SLIDE 1 OF 1"
+                    android:textColor="@android:color/white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/btnPptPrevSlide"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Previous Slide"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnPptNextSlide"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Next Slide"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_arrow_forward"
+                    app:tint="@android:color/white" />
+
+            </LinearLayout>
+
+            <!-- 16:9 Presentation Stage -->
+            <FrameLayout
+                android:id="@+id/framePptStage"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="16dp">
+
+                <!-- 16:9 Slide Canvas Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPptSlideCanvas"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    app:cardBackgroundColor="@android:color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="10dp"
+                    app:strokeColor="#3F3F46"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <!-- Top Orange Accent Bar -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="5dp"
+                            android:background="#D24726" />
+
+                        <!-- Slide Title -->
+                        <TextView
+                            android:id="@+id/tvPptSlideTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:paddingHorizontal="24dp"
+                            android:paddingTop="20dp"
+                            android:paddingBottom="12dp"
+                            android:text="Slide Title"
+                            android:textColor="#18181B"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginHorizontal="24dp"
+                            android:background="#F4F4F5" />
+
+                        <!-- Slide Points / Content Container -->
+                        <androidx.core.widget.NestedScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:paddingHorizontal="24dp"
+                            android:paddingVertical="12dp">
+
+                            <LinearLayout
+                                android:id="@+id/layoutPptSlidePoints"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
+
+                        </androidx.core.widget.NestedScrollView>
+
+                        <!-- Slide Footer -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="32dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="24dp">
+
+                            <TextView
+                                android:id="@+id/tvPptSlideDocName"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="Presentation"
+                                android:textColor="#A1A1AA"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvPptSlidePageBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1"
+                                android:textColor="#A1A1AA"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </FrameLayout>
+
+            <!-- Bottom Slide Thumbnails Bar -->
+            <HorizontalScrollView
+                android:id="@+id/scrollPptThumbnails"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:background="#27272A"
+                android:overScrollMode="never"
+                android:paddingVertical="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutPptThumbnails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp" />
+
+            </HorizontalScrollView>
+
+        </LinearLayout>
+
+        <!-- 4. Presentation / Media Fallback View -->
+        <LinearLayout
+            android:id="@+id/layoutOfficeFallback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivFallbackDocIcon"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:src="@drawable/ic_doc_word" />
+
+            <TextView
+                android:id="@+id/tvFallbackDocName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="Presentation.pptx"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFallbackDocSize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="3.2 MB • Office Presentation"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFallbackRetryConvert"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="@color/app_primary"
+                android:text="Convert to PDF &amp; Read"
+                android:textColor="@android:color/white"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_pdf"
+                app:iconTint="@android:color/white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFallbackOpenOffice"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:text="Open in External App"
+                android:textColor="@color/text_primary"
+                app:cornerRadius="22dp"
+                app:icon="@drawable/ic_open_in_new"
+                app:iconTint="@color/text_primary" />
+
+        </LinearLayout>
+
+        <!-- Floating Quick Navigation & Reading Controls Bar -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/floatingDocControlCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="10dp"
+            app:strokeColor="@color/border_light"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
+
+                <!-- Font Size Decrease (A-) -->
+                <TextView
+                    android:id="@+id/btnFontDecrease"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:text="A−"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Font Size Label -->
+                <TextView
+                    android:id="@+id/tvFontSizeIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="6dp"
+                    android:text="15sp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- Font Size Increase (A+) -->
+                <TextView
+                    android:id="@+id/btnFontIncrease"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:text="A+"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="20dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="@color/border_light" />
+
+                <!-- Night Mode Quick Button -->
+                <ImageButton
+                    android:id="@+id/btnDocNightMode"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Night Mode"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_dark_mode"
+                    app:tint="@color/text_primary" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Loading Spinner -->
+        <ProgressBar
+            android:id="@+id/docLoadingIndicator"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/app_primary"
+            android:visibility="visible" />
+
+        <!-- Future In-Reader Banner Ad Space -->
+        <FrameLayout
+            android:id="@+id/docAdContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,1291 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:id="@+id/homeRoot"
+
+    android:layout_width="match_parent"
+
+    android:layout_height="match_parent"
+
+    android:background="@android:color/white">
+
+
+
+    <!-- Top App Bar & Search Section -->
+
+    <com.google.android.material.appbar.AppBarLayout
+
+        android:id="@+id/appBarLayout"
+
+        android:layout_width="match_parent"
+
+        android:layout_height="wrap_content"
+
+        android:background="?android:attr/colorBackground"
+
+        app:elevation="0dp">
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+
+            android:layout_height="wrap_content"
+
+            android:orientation="vertical"
+
+            android:paddingHorizontal="18dp"
+
+            android:paddingTop="14dp"
+
+            android:paddingBottom="12dp">
+
+
+
+            <!-- Title & Action Buttons Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/btnHomeMenu"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Open Menu"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_menu"
+                    app:tint="?android:attr/textColorPrimary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvHeaderTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="All Docs Reader"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFileCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="Scanning files..."
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <!-- Refresh / Rescan Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRefresh"
+                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="Refresh files"
+                    app:backgroundTint="@color/app_primary_container"
+                    app:icon="@drawable/ic_history"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/app_primary" />
+
+                <!-- Browse File Picker Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenFilePicker"
+                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="Browse documents"
+                    app:backgroundTint="@color/app_primary_container"
+                    app:icon="@drawable/ic_folder"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/app_primary" />
+
+            </LinearLayout>
+
+            <!-- Modern Search Bar -->
+
+            <com.google.android.material.card.MaterialCardView
+
+                android:id="@+id/cardSearch"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="48dp"
+
+                android:layout_marginTop="12dp"
+
+                app:cardBackgroundColor="@color/surface_light"
+
+                app:cardCornerRadius="24dp"
+
+                app:cardElevation="0dp"
+
+                app:strokeColor="@color/border_light"
+
+                app:strokeWidth="1dp">
+
+
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="match_parent"
+
+                    android:gravity="center_vertical"
+
+                    android:orientation="horizontal"
+
+                    android:paddingHorizontal="14dp">
+
+
+
+                    <ImageView
+
+                        android:layout_width="18dp"
+
+                        android:layout_height="18dp"
+
+                        android:contentDescription="Search Icon"
+
+                        android:src="@drawable/ic_search"
+
+                        app:tint="@color/text_secondary" />
+
+
+
+                    <EditText
+
+                        android:id="@+id/etSearch"
+
+                        android:layout_width="0dp"
+
+                        android:layout_height="match_parent"
+
+                        android:layout_marginStart="10dp"
+
+                        android:layout_weight="1"
+
+                        android:background="@null"
+
+                        android:hint="Search documents in device..."
+
+                        android:imeOptions="actionSearch"
+
+                        android:inputType="text"
+
+                        android:maxLines="1"
+
+                        android:textColor="@color/text_primary"
+
+                        android:textColorHint="@color/text_muted"
+
+                        android:textSize="14sp" />
+
+
+
+                    <ImageView
+
+                        android:id="@+id/btnClearSearch"
+
+                        android:layout_width="22dp"
+
+                        android:layout_height="22dp"
+
+                        android:background="?attr/selectableItemBackgroundBorderless"
+
+                        android:contentDescription="Clear Search"
+
+                        android:padding="2dp"
+
+                        android:src="@drawable/ic_close"
+
+                        android:visibility="gone"
+
+                        app:tint="@color/text_secondary" />
+
+
+
+                </LinearLayout>
+
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+
+            <!-- Document Format Horizontal Filter Bar (All, PDF, Word, Excel, PPT, Text) -->
+
+            <HorizontalScrollView
+
+                android:id="@+id/scrollDocFilters"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="12dp"
+
+                android:overScrollMode="never"
+
+                android:scrollbars="none">
+
+
+
+                <LinearLayout
+
+                    android:id="@+id/layoutDocFilters"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:gravity="center_vertical"
+
+                    android:orientation="horizontal">
+
+
+
+                    <!-- 1. All Files -->
+
+                    <com.google.android.material.card.MaterialCardView
+
+                        android:id="@+id/chipFilterAll"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="34dp"
+
+                        android:layout_marginEnd="8dp"
+
+                        android:clickable="true"
+
+                        android:focusable="true"
+
+                        app:cardBackgroundColor="@color/app_primary"
+
+                        app:cardCornerRadius="17dp"
+
+                        app:cardElevation="0dp"
+
+                        app:strokeColor="@color/app_primary"
+
+                        app:strokeWidth="1dp">
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvFilterAll"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+
+                            android:paddingHorizontal="14dp"
+
+                            android:text="All Docs"
+
+                            android:textColor="@android:color/white"
+
+                            android:textSize="12sp"
+
+                            android:textStyle="bold" />
+
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+
+                    <!-- 2. PDF Files -->
+
+                    <com.google.android.material.card.MaterialCardView
+
+                        android:id="@+id/chipFilterPdf"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="34dp"
+
+                        android:layout_marginEnd="8dp"
+
+                        android:clickable="true"
+
+                        android:focusable="true"
+
+                        app:cardBackgroundColor="@android:color/white"
+
+                        app:cardCornerRadius="17dp"
+
+                        app:cardElevation="0dp"
+
+                        app:strokeColor="@color/border_light"
+
+                        app:strokeWidth="1dp">
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvFilterPdf"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+
+                            android:paddingHorizontal="14dp"
+
+                            android:text="PDF"
+
+                            android:textColor="@color/text_primary"
+
+                            android:textSize="12sp"
+
+                            android:textStyle="bold" />
+
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+
+                    <!-- 3. Word (DOC/DOCX) -->
+
+                    <com.google.android.material.card.MaterialCardView
+
+                        android:id="@+id/chipFilterWord"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="34dp"
+
+                        android:layout_marginEnd="8dp"
+
+                        android:clickable="true"
+
+                        android:focusable="true"
+
+                        app:cardBackgroundColor="@android:color/white"
+
+                        app:cardCornerRadius="17dp"
+
+                        app:cardElevation="0dp"
+
+                        app:strokeColor="@color/border_light"
+
+                        app:strokeWidth="1dp">
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvFilterWord"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+
+                            android:paddingHorizontal="14dp"
+
+                            android:text="Word"
+
+                            android:textColor="@color/text_primary"
+
+                            android:textSize="12sp"
+
+                            android:textStyle="bold" />
+
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+
+                    <!-- 4. Excel (XLS/XLSX) -->
+
+                    <com.google.android.material.card.MaterialCardView
+
+                        android:id="@+id/chipFilterExcel"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="34dp"
+
+                        android:layout_marginEnd="8dp"
+
+                        android:clickable="true"
+
+                        android:focusable="true"
+
+                        app:cardBackgroundColor="@android:color/white"
+
+                        app:cardCornerRadius="17dp"
+
+                        app:cardElevation="0dp"
+
+                        app:strokeColor="@color/border_light"
+
+                        app:strokeWidth="1dp">
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvFilterExcel"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+
+                            android:paddingHorizontal="14dp"
+
+                            android:text="Excel"
+
+                            android:textColor="@color/text_primary"
+
+                            android:textSize="12sp"
+
+                            android:textStyle="bold" />
+
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+
+                    <!-- 5. PPT (PPT/PPTX) -->
+
+                    <com.google.android.material.card.MaterialCardView
+
+                        android:id="@+id/chipFilterPpt"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="34dp"
+
+                        android:layout_marginEnd="8dp"
+
+                        android:clickable="true"
+
+                        android:focusable="true"
+
+                        app:cardBackgroundColor="@android:color/white"
+
+                        app:cardCornerRadius="17dp"
+
+                        app:cardElevation="0dp"
+
+                        app:strokeColor="@color/border_light"
+
+                        app:strokeWidth="1dp">
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvFilterPpt"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+
+                            android:paddingHorizontal="14dp"
+
+                            android:text="PPT"
+
+                            android:textColor="@color/text_primary"
+
+                            android:textSize="12sp"
+
+                            android:textStyle="bold" />
+
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+
+                    <!-- 6. Text (TXT) -->
+
+                    <com.google.android.material.card.MaterialCardView
+
+                        android:id="@+id/chipFilterText"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="34dp"
+
+                        android:clickable="true"
+
+                        android:focusable="true"
+
+                        app:cardBackgroundColor="@android:color/white"
+
+                        app:cardCornerRadius="17dp"
+
+                        app:cardElevation="0dp"
+
+                        app:strokeColor="@color/border_light"
+
+                        app:strokeWidth="1dp">
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvFilterText"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+
+                            android:paddingHorizontal="14dp"
+
+                            android:text="TXT"
+
+                            android:textColor="@color/text_primary"
+
+                            android:textSize="12sp"
+
+                            android:textStyle="bold" />
+
+
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+
+                </LinearLayout>
+
+
+
+            </HorizontalScrollView>
+
+
+
+        </LinearLayout>
+
+
+
+        <View
+
+            android:layout_width="match_parent"
+
+            android:layout_height="1dp"
+
+            android:background="@color/border_light" />
+
+
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+
+
+    <!-- Main Content Frame -->
+
+    <FrameLayout
+
+        android:layout_width="match_parent"
+
+        android:layout_height="match_parent"
+
+        android:background="@android:color/white"
+
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+
+            android:layout_height="match_parent"
+
+            android:orientation="vertical">
+
+
+
+            
+
+
+
+            <!-- List of All PDF Documents on Phone -->
+
+            <androidx.recyclerview.widget.RecyclerView
+
+                android:id="@+id/rvAllFiles"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="match_parent"
+
+                android:clipToPadding="false"
+
+                android:paddingTop="6dp"
+
+                android:paddingBottom="140dp"
+
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+                tools:listitem="@layout/item_pdf_document" />
+
+
+
+        </LinearLayout>
+
+
+
+        <!-- Loading Spinner -->
+
+        <ProgressBar
+
+            android:id="@+id/loadingIndicator"
+
+            style="?android:attr/progressBarStyleLarge"
+
+            android:layout_width="wrap_content"
+
+            android:layout_height="wrap_content"
+
+            android:layout_gravity="center"
+
+            android:indeterminateTint="@color/app_primary"
+
+            android:visibility="gone" />
+
+
+
+        <!-- Empty State View -->
+
+        <LinearLayout
+
+            android:id="@+id/layoutEmptyState"
+
+            android:layout_width="wrap_content"
+
+            android:layout_height="wrap_content"
+
+            android:layout_gravity="center"
+
+            android:layout_marginBottom="60dp"
+
+            android:gravity="center"
+
+            android:orientation="vertical"
+
+            android:padding="24dp"
+
+            android:visibility="gone">
+
+
+
+            <ImageView
+
+                android:layout_width="64dp"
+
+                android:layout_height="64dp"
+
+                android:contentDescription="Empty PDF icon"
+
+                android:src="@drawable/ic_pdf"
+
+                app:tint="@color/text_muted" />
+
+
+
+            <TextView
+
+                android:id="@+id/tvEmptyTitle"
+
+                android:layout_width="wrap_content"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="12dp"
+
+                android:text="No PDF Documents Found"
+
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+
+                android:textColor="@color/text_primary"
+
+                android:textStyle="bold" />
+
+
+
+            <TextView
+
+                android:id="@+id/tvEmptySubtitle"
+
+                android:layout_width="wrap_content"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="4dp"
+
+                android:text="Make sure storage permission is granted or browse manually."
+
+                android:textAlignment="center"
+
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+
+                android:textColor="@color/text_secondary" />
+
+
+
+            <com.google.android.material.button.MaterialButton
+
+                android:id="@+id/btnEmptyBrowse"
+
+                style="@style/Widget.Material3.Button"
+
+                android:layout_width="wrap_content"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="16dp"
+
+                android:text="Browse File"
+
+                app:cornerRadius="20dp" />
+
+
+
+        </LinearLayout>
+
+
+
+        <!-- Future Ad Banner Container (Reserved for AdMob 320x50 / Adaptive Banner) -->
+
+        <FrameLayout
+
+            android:id="@+id/bannerAdContainer"
+
+            android:layout_width="match_parent"
+
+            android:layout_height="wrap_content"
+
+            android:layout_gravity="bottom"
+
+            android:layout_marginHorizontal="16dp"
+
+            android:layout_marginBottom="84dp"
+
+            android:visibility="gone">
+
+
+
+            <com.google.android.material.card.MaterialCardView
+
+                android:id="@+id/cardAdPlaceholder"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="50dp"
+
+                app:cardBackgroundColor="@color/ad_placeholder_bg"
+
+                app:cardCornerRadius="12dp"
+
+                app:cardElevation="0dp"
+
+                app:strokeColor="@color/ad_placeholder_border"
+
+                app:strokeWidth="1dp">
+
+
+
+                <TextView
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_gravity="center"
+
+                    android:text="Ad Space • Ready for AdMob Banner"
+
+                    android:textColor="@color/ad_placeholder_text"
+
+                    android:textSize="11sp" />
+
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+
+        </FrameLayout>
+
+
+
+    </FrameLayout>
+
+
+
+    <!-- Modern Bottom Navigation Bar: All Files, Recent, Settings -->
+
+    
+    <!-- Full-Screen Permission Screen (Shown when file permission is not granted) -->
+    <LinearLayout
+        android:id="@+id/layoutBigPermissionScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="72dp"
+        android:background="?android:attr/colorBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp"
+        android:visibility="gone">
+
+        <!-- Shield Icon Badge -->
+        <FrameLayout
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:background="@drawable/bg_circle_icon"
+            android:backgroundTint="#EFF6FF">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_security"
+                app:tint="#2563EB" />
+
+        </FrameLayout>
+
+        <!-- Big Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="Storage Permission Required"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Description -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:text="To find, read, and manage your PDF, Word, Excel, and PPT documents, All Docs Reader needs permission to access files on your device."
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp" />
+
+        <!-- 2-Step Instruction Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="#F8FAFC"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quick 2-Step Setup:"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="1. Tap the Allow button below"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="2. Switch &quot;Allow access to manage all files&quot; to ON"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Big Allow Permission Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBigGrantPermission"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="#2563EB"
+            android:text="Allow Storage Access"
+            android:textColor="@android:color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_security"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp" />
+
+    </LinearLayout>
+
+
+    <com.google.android.material.card.MaterialCardView
+
+        android:id="@+id/bottomNavBar"
+
+        android:layout_width="match_parent"
+
+        android:layout_height="wrap_content"
+
+        android:layout_gravity="bottom"
+
+        android:layout_marginHorizontal="16dp"
+
+        android:layout_marginBottom="14dp"
+
+        app:cardBackgroundColor="?attr/colorSurface"
+
+        app:cardCornerRadius="28dp"
+
+        app:cardElevation="10dp"
+
+        app:strokeColor="#1A808080"
+
+        app:strokeWidth="1dp">
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+
+            android:layout_height="60dp"
+
+            android:gravity="center_vertical"
+
+            android:orientation="horizontal"
+
+            android:weightSum="4">
+
+
+
+            <!-- 1. Home Button -->
+
+            <LinearLayout
+
+                android:id="@+id/btnNavAllFiles"
+
+                android:layout_width="0dp"
+
+                android:layout_height="match_parent"
+
+                android:layout_weight="1"
+
+                android:background="?attr/selectableItemBackground"
+
+                android:clickable="true"
+
+                android:focusable="true"
+
+                android:gravity="center"
+
+                android:orientation="vertical">
+
+
+
+                <ImageView
+
+                    android:id="@+id/ivNavAllFiles"
+
+                    android:layout_width="22dp"
+
+                    android:layout_height="22dp"
+
+                    android:contentDescription="Home"
+
+                    android:src="@drawable/ic_pdf"
+
+                    app:tint="@color/app_primary" />
+
+
+
+                <TextView
+
+                    android:id="@+id/tvNavAllFiles"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="2dp"
+
+                    android:text="Home"
+
+                    android:textColor="@color/app_primary"
+
+                    android:textSize="11sp"
+
+                    android:textStyle="bold" />
+
+
+
+            </LinearLayout>
+
+
+
+            <!-- 2. Recent Files Button -->
+
+            <LinearLayout
+
+                android:id="@+id/btnNavRecent"
+
+                android:layout_width="0dp"
+
+                android:layout_height="match_parent"
+
+                android:layout_weight="1"
+
+                android:background="?attr/selectableItemBackground"
+
+                android:clickable="true"
+
+                android:focusable="true"
+
+                android:gravity="center"
+
+                android:orientation="vertical">
+
+
+
+                <ImageView
+
+                    android:id="@+id/ivNavRecent"
+
+                    android:layout_width="22dp"
+
+                    android:layout_height="22dp"
+
+                    android:contentDescription="Recent Documents"
+
+                    android:src="@drawable/ic_history"
+
+                    app:tint="@color/text_secondary" />
+
+
+
+                <TextView
+
+                    android:id="@+id/tvNavRecent"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="2dp"
+
+                    android:text="Recent"
+
+                    android:textColor="@color/text_secondary"
+
+                    android:textSize="11sp"
+
+                    android:textStyle="bold" />
+
+
+
+            </LinearLayout>
+
+
+
+            <!-- 3. Favorite Button -->
+
+            <LinearLayout
+
+                android:id="@+id/btnNavFavorite"
+
+                android:layout_width="0dp"
+
+                android:layout_height="match_parent"
+
+                android:layout_weight="1"
+
+                android:background="?attr/selectableItemBackground"
+
+                android:clickable="true"
+
+                android:focusable="true"
+
+                android:gravity="center"
+
+                android:orientation="vertical">
+
+
+
+                <ImageView
+
+                    android:id="@+id/ivNavFavorite"
+
+                    android:layout_width="22dp"
+
+                    android:layout_height="22dp"
+
+                    android:contentDescription="Favorites"
+
+                    android:src="@drawable/ic_favorite_border"
+
+                    app:tint="@color/text_secondary" />
+
+
+
+                <TextView
+
+                    android:id="@+id/tvNavFavorite"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="2dp"
+
+                    android:text="Favorite"
+
+                    android:textColor="@color/text_secondary"
+
+                    android:textSize="11sp"
+
+                    android:textStyle="bold" />
+
+
+
+            </LinearLayout>
+
+
+
+            <!-- 4. Tools Button -->
+
+            <LinearLayout
+
+                android:id="@+id/btnNavTools"
+
+                android:layout_width="0dp"
+
+                android:layout_height="match_parent"
+
+                android:layout_weight="1"
+
+                android:background="?attr/selectableItemBackground"
+
+                android:clickable="true"
+
+                android:focusable="true"
+
+                android:gravity="center"
+
+                android:orientation="vertical">
+
+
+
+                <ImageView
+
+                    android:id="@+id/ivNavTools"
+
+                    android:layout_width="26dp"
+
+                    android:layout_height="26dp"
+
+                    android:adjustViewBounds="true"
+
+                    android:scaleType="fitCenter"
+
+                    android:contentDescription="Tools"
+
+                    android:src="@drawable/ic_nav_tools_modern" />
+
+
+
+                <TextView
+
+                    android:id="@+id/tvNavTools"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="2dp"
+
+                    android:text="Tools"
+
+                    android:textColor="@color/text_secondary"
+
+                    android:textSize="11sp"
+
+                    android:textStyle="bold" />
+
+
+
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+
+
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

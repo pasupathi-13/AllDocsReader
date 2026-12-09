@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <!-- Back Document (Coral Red / Crimson) -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M5,4h12c1.1,0 2,0.9 2,2v16c0,1.1 -0.9,2 -2,2H5c-1.1,0 -2,-0.9 -2,-2V6C3,4.9 3.9,4 5,4z" />
+    <path
+        android:fillColor="#FEE2E2"
+        android:pathData="M13,4l6,6h-6z" />
+
+    <!-- Front Document (Royal Blue) -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M15,10h12c1.1,0 2,0.9 2,2v16c0,1.1 -0.9,2 -2,2H15c-1.1,0 -2,-0.9 -2,-2V12C13,10.9 13.9,10 15,10z" />
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M23,10l6,6h-6z" />
+
+    <!-- Content Lines on Front Document -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,19h8v1.5h-8zM16,22h6v1.5h-6zM16,25h4v1.5h-4z" />
+
+    <!-- Central Fusion / Merge Badge (Golden Arrow Ring) -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M12,18a4,4 0 1,0 0,-8a4,4 0 0,0 0,8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,12v2h2l-3,3l-3,-3h2v-2z" />
+
+</vector>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modern Clean Sapphire & Slate Blue Palette (Loved for reading & document apps) -->
+    <color name="app_primary">#2563EB</color>
+    <color name="app_primary_dark">#1D4ED8</color>
+    <color name="app_primary_light">#DBEAFE</color>
+    <color name="app_primary_container">#EFF6FF</color>
+    <color name="app_on_primary_container">#1E40AF</color>
+
+    <!-- Backward-compatible aliases for seamless transition from red -->
+    <color name="pdf_red_primary">#2563EB</color>
+    <color name="pdf_red_dark">#1D4ED8</color>
+    <color name="pdf_red_light">#DBEAFE</color>
+    <color name="pdf_red_container">#EFF6FF</color>
+    <color name="pdf_red_on_container">#1E40AF</color>
+
+    <!-- Clean Surfaces, Borders & Typography -->
+    <color name="surface_light">#F8FAFC</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="border_light">#E2E8F0</color>
+    <color name="border_card">#ECEFF1</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+
+    <!-- Ad Placeholder Colors -->
+    <color name="ad_placeholder_bg">#F8FAFC</color>
+    <color name="ad_placeholder_border">#E2E8F0</color>
+    <color name="ad_placeholder_text">#94A3B8</color>
+
+    <!-- Pure Document Canvas -->
+    <color name="pdf_viewer_bg_light">#FFFFFF</color>
+    <color name="pdf_viewer_bg_dark">#121212</color>
+
+    <!-- Standard Document Format Brand Colors -->
+    <color name="doc_pdf">#E53935</color>
+    <color name="doc_word">#2B579A</color>
+    <color name="doc_excel">#217346</color>
+    <color name="doc_ppt">#D24726</color>
+    <color name="doc_text">#5C6BC0</color>
+
+    <!-- Standard Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

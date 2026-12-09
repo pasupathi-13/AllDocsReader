@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="Search"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_bookmark"
+        android:icon="@drawable/ic_bookmark_border"
+        android:title="Bookmark Page"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_night_mode"
+        android:icon="@drawable/ic_dark_mode"
+        android:title="Night Mode"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_outline"
+        android:icon="@drawable/ic_toc"
+        android:title="Table of Contents"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_view_bookmarks"
+        android:icon="@drawable/ic_bookmark"
+        android:title="View Bookmarks"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_jump_page"
+        android:title="Go to Page..."
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share"
+        android:icon="@drawable/ic_share"
+        android:title="Share Document"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_download"
+        android:icon="@drawable/ic_download"
+        android:title="Download / Save As..."
+        app:showAsAction="never" />
+
+</menu>

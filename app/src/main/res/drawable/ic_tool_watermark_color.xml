@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <!-- Document Base (Soft Lavender) -->
+    <path
+        android:fillColor="#F5F3FF"
+        android:pathData="M6,4h14l6,6v16c0,1.1 -0.9,2 -2,2H6c-1.1,0 -2,-0.9 -2,-2V6C4,4.9 4.9,4 6,4z" />
+    <path
+        android:fillColor="#DDD6FE"
+        android:pathData="M20,4l6,6h-6z" />
+
+    <!-- Document Background Lines -->
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M8,11h9v1.5H8zM8,14h11v1.5H8zM8,17h8v1.5H8zM8,20h10v1.5H8z" />
+
+    <!-- Certified Seal / Watermark Starburst Badge (Vibrant Purple) -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M18,17a6,6 0 1,0 0,-12a6,6 0 0,0 0,12z" />
+
+    <!-- Inner Seal Ring -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M18,16a5,5 0 1,0 0,-10a5,5 0 0,0 0,10z" />
+
+    <!-- Center Certified Checkmark (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16.5,12.5l-2,-2l-1,1l3,3l5,-5l-1,-1z" />
+
+    <!-- Diagonal "ORIGINAL" Watermark Stamp Bar (Semi-transparent Violet) -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M6,25l18,-9l1,2l-18,9z" />
+
+</vector>
